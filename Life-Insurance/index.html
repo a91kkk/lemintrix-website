@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore life insurance options and request a free, no-obligation quote with Lemintrix.">
+  <meta name="theme-color" content="#061a4a">
+  <title>Lemintrix | Life Insurance Quote</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #0a66e0;
+      --blue-bright: #1a7bff;
+      --blue-600: #0550c0;
+      --blue-dark: #06317f;
+      --navy: #061a4a;
+      --ink: #111721;
+      --muted: #5b6472;
+      --line: #e2e7ee;
+      --pale: #eef4ff;
+      --white: #fff;
+      --max: 1240px;
+      --radius: 18px;
+      --shadow-sm: 0 4px 16px rgba(10, 32, 74, .06);
+      --shadow: 0 24px 55px -22px rgba(9, 32, 74, .30);
+      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--white); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; line-height: 1.08; margin: 0 0 .45em; }
+    h3, h4 { margin: 0 0 .5em; font-family: var(--sans); font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+    p { margin: 0 0 1em; }
+    :focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    section[id] { scroll-margin-top: 100px; }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 30px; border-radius: 13px;
+      border: 1.5px solid transparent; cursor: pointer; font-size: 16px;
+      font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+      background: linear-gradient(135deg, #0f74ee, #0550c0); color: #fff;
+      box-shadow: 0 14px 28px -14px rgba(10, 102, 224, .9);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease, background .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -16px rgba(10, 102, 224, 1); filter: brightness(1.05); }
+    .btn:active { transform: translateY(0); }
+    .btn-outline { background: #fff; color: var(--blue-dark); border-color: #cfdcef; box-shadow: var(--shadow-sm); }
+    .btn-outline:hover { background: #f4f8ff; border-color: var(--blue); box-shadow: 0 12px 26px -16px rgba(10, 102, 224, .8); }
+    .btn-light { background: #fff; color: var(--blue-dark); box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .55); }
+    .btn-light:hover { background: #f2f7ff; }
+
+    /* ============ HEADER ============ */
+    .site-header {
+      position: sticky; top: 0; z-index: 60; height: 84px;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid transparent;
+      transition: box-shadow .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .site-header.is-scrolled {
+      border-bottom-color: var(--line);
+      box-shadow: 0 10px 30px -22px rgba(9, 32, 74, .55);
+      background: rgba(255, 255, 255, .95);
+    }
+    .nav { height: 100%; display: flex; align-items: center; gap: 40px; }
+
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-logo { display: block; width: 48px; height: 48px; flex: 0 0 48px; object-fit: contain; }
+    .brand-mark {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #1a7bff, #06317f);
+      color: #fff; font-family: var(--serif); font-size: 24px; line-height: 1;
+      box-shadow: 0 10px 22px -10px rgba(10, 102, 224, .95), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    .brand-name {
+      font-family: var(--sans);
+      font-size: 25px; font-weight: 800; letter-spacing: -.045em; line-height: 1;
+      display: flex; flex-direction: column;
+      background: linear-gradient(135deg, #061f70 8%, #0a4ec7 62%, #b20bc4 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .brand-name small {
+      font-family: var(--sans);
+      font-size: 8.5px; font-weight: 700; letter-spacing: .10em;
+      text-transform: uppercase; color: var(--blue); margin-top: 6px;
+      background: none; -webkit-text-fill-color: initial;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      position: relative; font-size: 15px; font-weight: 600; color: #26303f;
+      padding: 6px 0; transition: color .2s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+      background: var(--blue); border-radius: 2px; transition: width .25s ease;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { margin-left: auto; min-height: 48px; padding: 0 24px; font-size: 15px; }
+
+    .menu-toggle {
+      display: none; margin-left: auto; width: 48px; height: 46px;
+      align-items: center; justify-content: center;
+      border: 1px solid var(--line); background: #fff; border-radius: 12px;
+      cursor: pointer; color: var(--ink); transition: background .2s, border-color .2s;
+    }
+    .menu-toggle:hover { background: #f4f8ff; border-color: #cfdcef; }
+    .menu-toggle span { position: relative; display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: .28s ease; }
+    .menu-toggle span::before, .menu-toggle span::after {
+      content: ""; position: absolute; left: 0; width: 20px; height: 2px;
+      background: currentColor; border-radius: 2px; transition: .28s ease;
+    }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative; display: flex; align-items: center;
+      min-height: 660px; overflow: hidden; isolation: isolate;
+      background: #dfeaf5;
+      background-image:
+        linear-gradient(95deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.95) 36%, rgba(255,255,255,.62) 58%, rgba(255,255,255,.06) 100%),
+        url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2000&q=85");
+      background-size: cover;
+      background-position: center right;
+    }
+    .hero-inner { position: relative; z-index: 1; padding: 96px 0 104px; }
+    .hero-copy { max-width: 620px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 18px 8px 14px; border-radius: 999px; margin-bottom: 26px;
+      background: rgba(10, 102, 224, .09); border: 1px solid rgba(10, 102, 224, .16);
+      color: var(--blue-dark); font-size: 11.5px; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(10, 102, 224, .16); }
+    .hero h1 { font-family: var(--sans); font-weight: 500; letter-spacing: -.035em; font-size: clamp(42px, 5.4vw, 68px); margin-bottom: 22px; }
+    .hero h1 em { font-style: normal; color: var(--blue-dark); }
+    .hero .lead { font-size: 18.5px; line-height: 1.62; color: #46505f; max-width: 560px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .trust-note { margin: 20px 0 0; font-size: 13px; color: #6a7382; display: flex; align-items: center; gap: 8px; }
+    .trust-note svg { width: 15px; height: 15px; stroke: #2e9e6b; fill: none; stroke-width: 2.4; flex-shrink: 0; }
+
+    /* ============ TRUST STRIP ============ */
+    .trust-strip { border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 46px; padding: 22px 0; }
+    .trust-item { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: #4c5666; }
+    .trust-item svg { width: 17px; height: 17px; stroke: var(--blue); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ============ SECTION SHELL ============ */
+    .section { padding: 108px 0; }
+    .section-heading { max-width: 760px; margin: 0 auto 58px; }
+    .section-heading.center { text-align: center; }
+    .section-heading h2 { font-size: clamp(32px, 3.7vw, 48px); margin: 16px 0 20px; }
+    .section-heading p { font-size: 17.5px; color: var(--muted); margin: 0; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: currentColor; }
+    .center .eyebrow { justify-content: center; }
+
+    /* ============ FEATURES ============ */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .feature {
+      padding: 36px 32px; border-radius: var(--radius);
+      background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .feature:hover { transform: translateY(-6px); border-color: #c9dcf8; box-shadow: var(--shadow); }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+      margin-bottom: 24px; color: var(--blue);
+      background: linear-gradient(145deg, #e8f1ff, #f9fbff); border: 1px solid #dae7fb;
+    }
+    .feature-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { font-size: 19px; margin-bottom: 9px; }
+    .feature p { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+    /* ============ WHY CHAMPION (NEW) ============ */
+    .why-us { background: linear-gradient(180deg, #f6f9fd 0%, #eef4fc 100%); }
+    .why-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 70px; align-items: center; }
+
+    .why-media { position: relative; padding: 0 40px 56px 0; }
+    .why-media .main {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px -30px rgba(9, 32, 74, .45);
+    }
+    .why-media .small {
+      position: absolute; bottom: 0; right: 0;
+      width: 54%; aspect-ratio: 1; object-fit: cover;
+      border-radius: 22px;
+      border: 8px solid #f6f9fd;
+      box-shadow: 0 22px 44px -22px rgba(9, 32, 74, .42);
+    }
+    .why-badge {
+      position: absolute; top: 28px; left: -22px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px; border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 18px 36px -16px rgba(9, 32, 74, .4);
+    }
+    .why-badge-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #1a7bff, #06317f); color: #fff;
+      flex-shrink: 0;
+    }
+    .why-badge-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .why-badge strong { display: block; font-size: 14.5px; line-height: 1.2; }
+    .why-badge span { font-size: 12px; color: var(--muted); }
+
+    .why-copy h2 { font-size: clamp(32px, 3.5vw, 46px); margin: 16px 0 20px; }
+    .why-copy > p { color: var(--muted); font-size: 17px; margin-bottom: 26px; }
+
+    .check-list { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 13px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; color: #2e3a4a; }
+    .check-list svg {
+      width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; padding: 3px;
+      background: #e8f1ff; border-radius: 50%;
+      color: var(--blue); stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      padding: 26px 0; margin-bottom: 30px;
+      border-top: 1px solid #dbe4f0; border-bottom: 1px solid #dbe4f0;
+    }
+    .stat strong { display: block; font-family: var(--serif); font-size: 34px; color: var(--blue-dark); line-height: 1; margin-bottom: 6px; }
+    .stat span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; }
+
+    /* ============ SOLUTIONS ============ */
+    .solutions {
+      position: relative; overflow: hidden; padding: 112px 0;
+      background:
+        radial-gradient(circle at 12% -10%, #14409c 0%, transparent 52%),
+        radial-gradient(circle at 92% 6%, #0a66e0 0%, transparent 46%),
+        linear-gradient(180deg, #071d52 0%, #061a4a 100%);
+      color: #fff;
+    }
+    .solutions::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+    }
+    .solutions .container { position: relative; }
+    .solutions .eyebrow { color: #8dbaff; }
+    .solutions .section-heading h2 { color: #fff; }
+    .solutions .section-heading p { color: #c6d6f5; }
+
+    .solution-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .solution-card {
+      display: flex; flex-direction: column; min-height: 275px;
+      padding: 30px 26px 26px; border-radius: 18px;
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .14);
+      backdrop-filter: blur(6px);
+      transition: transform .28s ease, background .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-8px); border-color: transparent;
+      background: linear-gradient(160deg, #1a7bff 0%, #0a3f9e 100%);
+      box-shadow: 0 28px 55px -22px rgba(0, 0, 0, .75);
+    }
+    .solution-card .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: #9dc2ff; margin-bottom: 20px; transition: color .28s ease; }
+    .solution-card:hover .tag { color: #dbe9ff; }
+    .solution-card h3 { font-size: 19.5px; line-height: 1.28; margin-bottom: 12px; color: #fff; }
+    .solution-card p { font-size: 14.5px; color: #c2d2ef; margin-bottom: 24px; transition: color .28s ease; }
+    .solution-card:hover p { color: #e8f0ff; }
+    .arrow-link {
+      margin-top: auto; width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 18px; line-height: 1;
+      border: 1px solid rgba(255, 255, 255, .3); color: #fff;
+      transition: background .25s ease, transform .25s ease, border-color .25s ease;
+    }
+    .solution-card:hover .arrow-link { background: #fff; color: var(--blue-dark); border-color: #fff; transform: translateX(4px); }
+
+    /* ============ STEPS ============ */
+    .steps { background: linear-gradient(180deg, #f6f9fd 0%, #eef4fc 100%); }
+    .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step {
+      position: relative; background: #fff; padding: 36px 32px 34px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .step:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: #c9dcf8; }
+    .step-number {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      margin-bottom: 22px; font-size: 16px; font-weight: 700; letter-spacing: -.02em;
+      color: var(--blue-dark);
+      background: linear-gradient(145deg, #e8f1ff, #f9fbff); border: 1px solid #dae7fb;
+    }
+    .step h3 { font-size: 19px; margin-bottom: 9px; }
+    .step p { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+    /* ============ TESTIMONIAL (NEW) ============ */
+    .testimonial-section { background: #fff; padding: 90px 0; }
+    .testimonial-card {
+      display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: center;
+      max-width: 980px; margin: 0 auto; padding: 44px;
+      background: linear-gradient(135deg, #f6f9fd, #eaf2ff);
+      border: 1px solid var(--line); border-radius: 26px;
+      box-shadow: var(--shadow-sm);
+      position: relative; overflow: hidden;
+    }
+    .testimonial-card::before {
+      content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      border: 1px solid rgba(10, 102, 224, .14);
+      right: -100px; top: -120px;
+    }
+    .testimonial-photo {
+      width: 100%; aspect-ratio: 1; object-fit: cover;
+      border-radius: 22px; box-shadow: 0 20px 40px -20px rgba(9, 32, 74, .45);
+    }
+    .testimonial-body { position: relative; }
+    .quote-mark {
+      width: 40px; height: 40px; margin-bottom: 14px;
+      color: var(--blue); fill: currentColor;
+    }
+    .testimonial-body blockquote {
+      font-family: var(--serif); font-size: clamp(22px, 2.3vw, 28px);
+      line-height: 1.32; margin: 0 0 20px; color: var(--ink); letter-spacing: -.01em;
+    }
+    .testimonial-body cite {
+      font-style: normal; font-size: 14px; font-weight: 600; color: var(--blue-dark);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .testimonial-body cite::before { content: ""; width: 22px; height: 1.5px; background: var(--blue); }
+
+    /* ============ RESOURCES ============ */
+    .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .resource-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .resource-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: #c9dcf8; }
+    .resource-art { height: 210px; overflow: hidden; position: relative; }
+    .resource-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .resource-card:hover .resource-art img { transform: scale(1.07); }
+    .resource-art::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(6, 26, 74, .45) 0%, rgba(6, 26, 74, 0) 55%);
+    }
+    .resource-body { padding: 26px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+    .resource-body .tag { color: #67748a; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .resource-body h3 { font-size: 18.5px; margin: 12px 0 18px; line-height: 1.35; }
+    .resource-body a {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 9px;
+      color: var(--blue-dark); font-size: 14.5px; font-weight: 600;
+      transition: gap .2s ease, color .2s ease;
+    }
+    .resource-body a:hover { gap: 14px; color: var(--blue); }
+
+    /* ============ QUOTE BANNER ============ */
+    .quote-wrap { padding: 0 0 96px; }
+    .quote-banner {
+      position: relative; overflow: hidden; border-radius: 26px;
+      padding: 52px 56px; display: flex; align-items: center;
+      justify-content: space-between; gap: 34px; color: #fff;
+      background:
+        linear-gradient(120deg, rgba(10, 102, 224, .95) 0%, rgba(6, 49, 127, .97) 100%),
+        url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 30px 60px -28px rgba(6, 49, 127, .8);
+    }
+    .quote-banner::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .18); top: -230px; right: -80px;
+    }
+    .quote-banner::after {
+      content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .12); bottom: -180px; left: 22%;
+    }
+    .quote-banner > * { position: relative; z-index: 1; }
+    .quote-banner h2 { font-size: clamp(27px, 3vw, 38px); margin-bottom: 10px; color: #fff; }
+    .quote-banner p { margin: 0; color: #d6e5ff; font-size: 16px; max-width: 560px; }
+
+    /* ============ FAQ ============ */
+    .faq { background: #f6f9fd; }
+    .faq-list { max-width: 880px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 26px; box-shadow: var(--shadow-sm);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    details[open] { border-color: #c9dcf8; box-shadow: 0 16px 36px -22px rgba(9, 32, 74, .4); }
+    summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+      font-size: 16.5px; font-weight: 600; color: #1a2331;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: ""; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background:
+        linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+        #eef4ff;
+      color: var(--blue);
+      transition: transform .28s ease;
+    }
+    details[open] summary::after {
+      transform: rotate(45deg);
+      background:
+        linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+        #eef4ff;
+    }
+    details p { color: var(--muted); font-size: 15.5px; padding: 16px 44px 2px 0; margin: 0; }
+
+    /* ============ FOOTER ============ */
+    .footer { background: #061a4a; color: #fff; padding: 72px 0 30px; position: relative; overflow: hidden; }
+    .footer::before {
+      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 123, 255, .22), transparent 68%);
+      top: -320px; right: -160px; pointer-events: none;
+    }
+    .footer .container { position: relative; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr .8fr .8fr; gap: 48px; padding-bottom: 44px; }
+    .footer .brand-mark { box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .8); }
+    .footer .brand-logo {
+      filter: grayscale(1) brightness(0) invert(1);
+      mix-blend-mode: screen;
+    }
+    .footer .brand-name {
+      color: #fff;
+      background: none;
+      -webkit-text-fill-color: #fff;
+    }
+    .footer .brand-name small { color: #8dbaff; }
+    .footer-copy { max-width: 400px; color: #aebbdb; font-size: 14px; margin: 22px 0 0; line-height: 1.7; }
+    .footer-col h4 { font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: #8dbaff; margin-bottom: 18px; font-weight: 700; }
+    .footer-col a { display: block; color: #dbe4f7; font-size: 14.5px; padding: 6px 0; transition: color .2s ease, transform .2s ease; }
+    .footer-col a:hover { color: #fff; transform: translateX(3px); }
+
+    .legal { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 26px; color: #97a5c6; font-size: 12px; line-height: 1.75; }
+    .legal p { margin-bottom: 10px; }
+    .legal strong { color: #cfd9ef; }
+    .copyright { margin-top: 26px; color: #7d8bb0; font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* ============ REVEAL ANIMATION ============ */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s cubic-bezier(.2, .7, .3, 1), transform .75s cubic-bezier(.2, .7, .3, 1); will-change: opacity, transform; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1080px) {
+      .nav { gap: 24px; }
+      .nav-links { gap: 22px; }
+      .solution-grid { grid-template-columns: repeat(2, 1fr); }
+      .quote-banner { padding: 44px 40px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .why-grid { gap: 48px; }
+      .why-media { padding: 0 30px 46px 0; }
+      .why-badge { left: -10px; }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 83px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: #fff; padding: 12px 24px 24px;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 24px 40px -26px rgba(9, 32, 74, .55);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 15px 0; border-bottom: 1px solid #eef2f7; font-size: 16px; }
+      .nav-links a::after { display: none; }
+      .nav-links a:last-child { border-bottom: 0; }
+
+      .why-grid { grid-template-columns: 1fr; gap: 48px; }
+      .why-media { max-width: 520px; margin: 0 auto; }
+      .why-copy { text-align: center; }
+      .check-list { justify-items: center; }
+      .check-list li { text-align: left; max-width: 480px; }
+      .why-copy .btn { width: 100%; max-width: 360px; }
+      .why-copy .eyebrow { justify-content: center; }
+
+      .testimonial-card { grid-template-columns: 1fr; text-align: center; padding: 34px; }
+      .testimonial-photo { max-width: 180px; margin: 0 auto; }
+      .testimonial-body cite { justify-content: center; }
+      .quote-mark { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 36px); }
+      .site-header { height: 76px; }
+      .nav-links { top: 75px; }
+      .brand-mark { width: 44px; height: 44px; border-radius: 12px; font-size: 21px; }
+      .brand-name { font-size: 21px; }
+
+      .hero { min-height: 600px; background-position: 66% center; }
+      .hero::before {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .90) 62%, rgba(255, 255, 255, .60) 100%);
+      }
+      .hero-inner { padding: 56px 0 64px; }
+      .hero h1 { font-size: clamp(38px, 11.5vw, 52px); }
+      .hero .lead { font-size: 16.5px; }
+      .hero-actions .btn { width: 100%; }
+      .pill { font-size: 10.5px; letter-spacing: .12em; padding: 7px 14px 7px 11px; }
+
+      .trust-list { gap: 10px 24px; justify-content: flex-start; padding: 18px 0; }
+
+      .section { padding: 72px 0; }
+      .section-heading { margin-bottom: 40px; }
+      .section-heading p { font-size: 16px; }
+
+      .features, .step-grid, .resources-grid, .solution-grid { grid-template-columns: 1fr; gap: 18px; }
+      .feature, .step { padding: 28px 24px; }
+      .solutions { padding: 76px 0; }
+      .solution-card { min-height: 0; }
+
+      .why-media { padding: 0 24px 40px 0; }
+      .why-media .small { border-width: 6px; }
+      .why-badge { top: 18px; left: -8px; padding: 12px 16px; }
+      .why-badge-icon { width: 36px; height: 36px; }
+      .stats { gap: 14px; }
+      .stat strong { font-size: 28px; }
+
+      .testimonial-card { padding: 26px 22px; gap: 24px; }
+
+      .quote-wrap { padding-bottom: 72px; }
+      .quote-banner { flex-direction: column; align-items: flex-start; padding: 34px 28px; border-radius: 20px; }
+      .quote-banner .btn { width: 100%; }
+
+      details { padding: 20px 20px; }
+      summary { font-size: 15.5px; }
+      details p { padding-right: 0; font-size: 15px; }
+
+      .footer { padding: 56px 0 26px; }
+      .footer-top { grid-template-columns: 1fr; gap: 34px; padding-bottom: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Lemintrix home">
+        <img class="brand-logo" src="logo.jpg" alt="Lemintrix family protection logo">
+        <span class="brand-name">Lemintrix<small>Be ready for the moments that matter.</small></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#coverage">What we offer</a>
+        <a href="#how-it-works">How we help</a>
+        <a href="#about">Who we are</a>
+        <a href="#resources">Resources</a>
+      </nav>
+
+      <a class="btn btn-outline nav-cta offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored">Get a Free Quote</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><span class="dot" aria-hidden="true"></span> Life insurance · Family · Protection</span>
+          <h1>Be ready for the moments that <em>matter.</em></h1>
+          <p class="lead">A little planning today can help you prepare for tomorrow. Explore life insurance options and take the next step toward a personalized quote.</p>
+          <div class="hero-actions">
+            <a class="btn offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored">Get your free quote</a>
+            <a class="btn btn-outline" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" class="btn btn-outline offer-link">Explore your options</a>
+          </div>
+          <p class="trust-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            No obligation to purchase. Availability and eligibility vary by state and provider.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-list">
+        <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free to request</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No obligation to purchase</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Coverage varies by state</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Clear, educational guidance</span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">Personalized guidance</p>
+          <h2>Make a plan that puts your priorities first</h2>
+          <p>Life insurance can help provide financial support for the people who matter most. Start by learning about your options and what may fit your needs.</p>
+        </div>
+
+        <div class="features" data-stagger>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 49c1-12 8-19 18-19s17 7 18 19v4H14z"/><circle cx="12" cy="27" r="6"/><path d="M2 49c1-8 4-13 11-14"/><circle cx="52" cy="27" r="6"/><path d="M62 49c-1-8-4-13-11-14"/></svg>
+            </div>
+            <h3>Support for loved ones</h3>
+            <p>Explore coverage that may help your family manage expenses and maintain financial stability if the unexpected happens.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><rect x="9" y="10" width="13" height="13" rx="1"/><path d="M29 16h26M29 22h18"/><rect x="9" y="31" width="13" height="13" rx="1"/><path d="m11 37 4 4 8-9M29 37h26M29 43h18"/></svg>
+            </div>
+            <h3>Options for your stage of life</h3>
+            <p>Compare common coverage approaches and consider how your needs, budget, and long-term goals may change over time.</p>
+          </article>
+
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path d="M32 53S8 39 8 22c0-8 6-13 13-13 5 0 9 3 11 8 2-5 6-8 11-8 7 0 13 5 13 13 0 17-24 31-24 31z"/><path d="M18 31h9l5-9 6 18 5-9h7"/></svg>
+            </div>
+            <h3>Clear, informed decisions</h3>
+            <p>Get familiar with key questions to ask so you can make a decision that reflects your circumstances.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHAMPION (NEW: with photos) -->
+    <section class="section why-us">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-media reveal">
+            <img class="main"
+                 src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=900&q=85"
+                 alt="A family spending time together at home, illustrating the importance of life insurance protection" loading="lazy">
+            <img class="small"
+                 src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=85"
+                 alt="A licensed advisor speaking with a client about coverage options" loading="lazy">
+            <div class="why-badge">
+              <span class="why-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <strong>Personalized</strong>
+                <span>guidance, no pressure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-copy reveal">
+            <p class="eyebrow">Why Lemintrix</p>
+            <h2>A clearer way to explore protection for the people you love</h2>
+            <p>We believe learning about life insurance should feel simple and human — not confusing or pushy. Here is how we make the experience more approachable.</p>
+
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Plain-language explanations of term, permanent, and family coverage.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Real answers from licensed representatives when you need them.
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                No pressure — you decide if and when to move forward.
+              </li>
+            </ul>
+
+            <div class="stats">
+              <div class="stat"><strong>3</strong><span>Simple steps to get started</span></div>
+              <div class="stat"><strong>$0</strong><span>No cost to request a quote</span></div>
+              <div class="stat"><strong>1:1</strong><span>Personal guidance when you want it</span></div>
+            </div>
+
+            <a class="btn" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" class="btn offer-link">Explore coverage options</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solutions" id="coverage">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Coverage to explore</p>
+          <h2>Consider what protection could look like for you</h2>
+          <p>Different life insurance products are designed for different needs. Available products, terms, and costs depend on the issuing company and your circumstances.</p>
+        </div>
+
+        <div class="solution-grid" data-stagger>
+          <article class="solution-card">
+            <span class="tag">Term life</span>
+            <h3>Coverage for a specific period</h3>
+            <p>Learn how term life insurance may provide coverage for a selected number of years.</p>
+            <a class="arrow-link offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" aria-label="Explore term life quote">→</a>
+          </article>
+
+          <article class="solution-card">
+            <span class="tag">Permanent life</span>
+            <h3>Long-term coverage options</h3>
+            <p>Explore permanent life insurance and understand how it differs from term coverage.</p>
+            <a class="arrow-link offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" aria-label="Explore permanent life quote">→</a>
+          </article>
+
+          <article class="solution-card">
+            <span class="tag">Family planning</span>
+            <h3>Think about the people you protect</h3>
+            <p>Consider how debts, everyday expenses, and future plans may shape your coverage needs.</p>
+            <a class="arrow-link offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" aria-label="Explore family protection quote">→</a>
+          </article>
+
+          <article class="solution-card">
+            <span class="tag">Personalized quote</span>
+            <h3>Take a first step online</h3>
+            <p>Request information about available options. A quote is subject to eligibility and provider review.</p>
+            <a class="arrow-link offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored" aria-label="Get a free life insurance quote">→</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section steps" id="how-it-works">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">A simple place to start</p>
+          <h2>Your next step, made straightforward</h2>
+          <p>Learn about the process before deciding whether to move forward.</p>
+        </div>
+
+        <div class="step-grid" data-stagger>
+          <article class="step">
+            <div class="step-number">01</div>
+            <h3>Share basic information</h3>
+            <p>Continue to the quote experience and provide the information requested by the provider or licensed representative.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">02</div>
+            <h3>Review available options</h3>
+            <p>Depending on your location and eligibility, you may be shown coverage options and estimated pricing.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">03</div>
+            <h3>Decide what works for you</h3>
+            <p>Review the details, ask questions, and choose whether to speak with a licensed professional or continue.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL (NEW: with photo) -->
+    <section class="section testimonial-section">
+      <div class="container">
+        <div class="testimonial-card reveal">
+          <img class="testimonial-photo"
+               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=85"
+               alt="A smiling woman who recently explored life insurance options" loading="lazy">
+          <div class="testimonial-body">
+            <svg class="quote-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H9c0 2 1 3 3 3v2c-3 0-5-2-5-5V7zm10 0h4v4h-2c0 2 1 3 3 3v2c-3 0-5-2-5-5V7z"/></svg>
+            <blockquote>"The page made a complicated topic feel clear. I was able to review my options at my own pace and ask questions before making any decision — exactly the kind of first step I was looking for."</blockquote>
+            <cite>Sarah M. — Exploring coverage for her family</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES (now with real photos) -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Helpful starting points</p>
+          <h2>Resources to guide your next step</h2>
+          <p>Use these topics to prepare for a conversation about life insurance.</p>
+        </div>
+
+        <div class="resources-grid" data-stagger>
+          <article class="resource-card">
+            <div class="resource-art">
+              <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=800&q=85"
+                   alt="A family walking outdoors together" loading="lazy">
+            </div>
+            <div class="resource-body">
+              <span class="tag">Life insurance</span>
+              <h3>Understanding term and permanent coverage</h3>
+              <a href="#faq" aria-label="Read about coverage types">Read more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-art">
+              <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=85"
+                   alt="Documents and notes on a desk representing planning" loading="lazy">
+            </div>
+            <div class="resource-body">
+              <span class="tag">Planning</span>
+              <h3>Questions to consider when choosing coverage</h3>
+              <a href="#faq" aria-label="Read planning questions">Read more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-art">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=85"
+                   alt="A person writing notes in a notebook" loading="lazy">
+            </div>
+            <div class="resource-body">
+              <span class="tag">Getting prepared</span>
+              <h3>What to know before requesting a quote</h3>
+              <a href="#how-it-works" aria-label="Learn what to know before a quote">Read more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE BANNER (with background photo) -->
+    <div class="quote-wrap">
+      <div class="container">
+        <section class="quote-banner reveal">
+          <div>
+            <h2>Take a thoughtful first step toward protection</h2>
+            <p>Explore your options and request a free life insurance quote with no obligation to purchase.</p>
+          </div>
+          <a class="btn btn-light offer-link" href="https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter" rel="nofollow sponsored">Get a Free Quote</a>
+        </section>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <p class="eyebrow">Frequently asked questions</p>
+          <h2>Good questions to ask</h2>
+          <p>Here are a few basics to help you get started.</p>
+        </div>
+
+        <div class="faq-list" data-stagger>
+          <details>
+            <summary>Can I get a free life insurance quote?</summary>
+            <p>You can use the quote link on this page to explore the available quote process. There is no obligation to purchase. Availability and any costs depend on the provider, product, state, and your eligibility.</p>
+          </details>
+
+          <details>
+            <summary>What information might I need?</summary>
+            <p>The quote provider may ask for details such as your age, state of residence, contact information, and general coverage preferences. Only provide information through a secure form operated by the provider or its authorized partner.</p>
+          </details>
+
+          <details>
+            <summary>Does requesting a quote mean I am approved?</summary>
+            <p>No. A quote or initial estimate is not an offer of coverage or a guarantee of approval. Final eligibility, policy terms, and pricing are determined by the issuing insurance company.</p>
+          </details>
+
+          <details>
+            <summary>Do I have to buy a policy?</summary>
+            <p>No. Requesting or reviewing a quote does not require you to purchase a policy. Review all terms and ask questions before making a decision.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="" aria-label="Lemintrix home">
+            <img class="brand-logo" src="logo.jpg" alt="Lemintrix family protection logo">
+            <span class="brand-name">Lemintrix<small>Be ready for the moments that matter.</small></span>
+          </a>
+          <p class="footer-copy">Information to help you explore life insurance and take an informed next step for the people and plans that matter to you.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#coverage">Coverage options</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#resources">Resources</a>
+          <a href="#faq">FAQs</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-of-use">Terms of Use</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="legal">
+        <p><strong>Important information:</strong> This website is a marketing and informational page and is not an insurance company, insurer, or government agency. “Lemintrix” is used as the campaign/website brand. Do not imply that this page represents a licensed insurance carrier unless that relationship is verified and authorized.</p>
+        <p>Life insurance products, features, availability, and pricing vary by state and issuing company. Any quote is an estimate only and is subject to the insurer’s underwriting, eligibility requirements, and final approval. Nothing on this page is financial, tax, or legal advice. Consider reviewing policy documents and speaking with a properly licensed insurance professional before making a decision.</p>
+        <p><strong>Advertising disclosure:</strong> This website may receive compensation from third-party partners when visitors use links or request information. Compensation may affect how and where offers are presented. This does not increase the price of a policy to you. We do not promise savings, approval, or coverage.</p>
+        <p>By continuing to a third-party quote experience, you may be subject to that provider’s privacy policy and terms. Please review them before submitting personal information.</p>
+      </div>
+
+      <div class="copyright">
+        <span>© <span id="year"></span> Lemintrix. All rights reserved.</span>
+        <span>Availability and eligibility vary by state and provider.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Approved campaign destination */
+    const OFFER_URL = "https://afflat3d3.com/trk/lnk/652C6E58-F837-4FEC-9827-2F32AF268FDE/?o=26462&c=918277&a=803058&k=4FB46135E263CC54A6D4E5EF29A8E8C5&l=28035&s1=Email_Newsletter";
+    document.querySelectorAll("a.btn, a.arrow-link, .offer-link").forEach((link) => {
+      link.href = OFFER_URL;
+      link.rel = "nofollow sponsored";
+    });
+
+    /* Sticky header shadow */
+    const header = document.getElementById("siteHeader");
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    /* Mobile menu */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const closeMenu = () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    };
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+    /* Scroll reveal */
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-stagger]").forEach((group) => {
+      Array.from(group.children).forEach((child, i) => {
+        child.classList.add("reveal");
+        child.dataset.delay = i * 90;
+      });
+    });
+    const revealItems = document.querySelectorAll(".reveal");
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = (entry.target.dataset.delay || 0) + "ms";
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+      revealItems.forEach((el) => io.observe(el));
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
